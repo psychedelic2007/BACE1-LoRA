@@ -1,0 +1,12 @@
+Metric,Value
+Raw_records,15448
+Clean_activity_records,11503
+Aggregated_compound_endpoint_pairs,8709
+Consistent_compound_endpoint_pairs,8560
+Unique_primary_endpoint_compounds,6679
+Active_compounds,2858
+Unique_Murcko_scaffolds,1056
+Largest_scaffold_count,131
+Largest_scaffold_percentage,4.58
+Primary_endpoint,IC50
+Active_threshold,7.0
