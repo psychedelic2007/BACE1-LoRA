@@ -1,0 +1,59 @@
+{
+  "script_version": "1.0.2",
+  "created_utc": "2026-11-12T00:34:20.701890+00:00",
+  "input": "bace1_milestone1_final/biochemical_bace1_records.csv",
+  "input_sha256": "04f0cb7a0739b086cb17b0c8fdc8734076a5a73d2b8e8f7dc9e5ea1d2453b514",
+  "rdkit_version": "2026.09.2",
+  "criteria": {
+    "endpoint": "IC50",
+    "relation": "=",
+    "units": "nM",
+    "validity_flag": "exclude",
+    "min_nM": 0.01,
+    "max_nM": 10000000.0,
+    "active_pIC50": 6.0,
+    "max_cross_assay_span_pIC50": 1.0,
+    "max_within_assay_span_pIC50": 1.0,
+    "split_seed": 42,
+    "scaffold_split_targets": [
+      0.8,
+      0.1,
+      0.1
+    ]
+  },
+  "input_records": 8725,
+  "rejection_reasons_multiple_per_record_possible": {
+    "not_ic50": 1848,
+    "non_exact_relation": 427,
+    "data_validity_flag": 164,
+    "not_nm": 76,
+    "missing_or_nonpositive_potency": 76,
+    "outside_predefined_nm_guardrail": 9
+  },
+  "rejected_record_rows": 2354,
+  "standardised_ic50_record_rows": 6371,
+  "compound_assay_pairs": 6094,
+  "inconsistent_assay_pairs": 88,
+  "cross_assay_conflicting_compounds": 35,
+  "clean_unique_compounds": 4312,
+  "clean_active_unique_compounds": 3027,
+  "active_scaffold_groups": 1106,
+  "split_compounds": {
+    "train": 2421,
+    "val": 303,
+    "test": 303
+  },
+  "split_scaffolds": {
+    "train": 892,
+    "val": 106,
+    "test": 108
+  },
+  "scaffold_leakage": false,
+  "notes": [
+    "Training outputs are ligand SMILES only; use the native DrugGPT protein-conditioned input format in Milestone 3.",
+    "Ki records saved separately, without mixing potency endpoints.",
+    "Excluded conflicting assay results and extreme values remain available for audit.",
+    "Some valid measurements may be lost through strict quality cutoffs; inspect the QC output before freezing.",
+    "A Murcko-scaffold split is not a full analogue-series or external-prospective validation."
+  ]
+}
