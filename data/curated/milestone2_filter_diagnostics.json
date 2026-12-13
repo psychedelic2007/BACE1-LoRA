@@ -1,0 +1,87 @@
+{
+  "input_records": 8725,
+  "steps": [
+    {
+      "filter": "m1_include",
+      "passed_individually": 8725,
+      "remaining_after_filter": 8725
+    },
+    {
+      "filter": "bace1_target",
+      "passed_individually": 8725,
+      "remaining_after_filter": 8725
+    },
+    {
+      "filter": "IC50",
+      "passed_individually": 6877,
+      "remaining_after_filter": 6877
+    },
+    {
+      "filter": "exact_relation",
+      "passed_individually": 8298,
+      "remaining_after_filter": 6473
+    },
+    {
+      "filter": "nM_units",
+      "passed_individually": 8649,
+      "remaining_after_filter": 6473
+    },
+    {
+      "filter": "positive_numeric_potency",
+      "passed_individually": 8649,
+      "remaining_after_filter": 6473
+    },
+    {
+      "filter": "within_nm_guardrail",
+      "passed_individually": 8640,
+      "remaining_after_filter": 6465
+    },
+    {
+      "filter": "validity_not_flagged",
+      "passed_individually": 8561,
+      "remaining_after_filter": 6388
+    }
+  ],
+  "raw_values": {
+    "endpoint_values": {
+      "IC50": 6877,
+      "Ki": 1848
+    },
+    "relation_values": {
+      "'='": 8298,
+      "'>'": 292,
+      "": 76,
+      "'<'": 59
+    },
+    "normalized_relation_values": {
+      "=": 8298,
+      ">": 292,
+      "": 76,
+      "<": 59
+    },
+    "unit_values": {
+      "nM": 8649,
+      "": 76
+    },
+    "m1_decision_values": {
+      "include": 8725
+    },
+    "validity_comment_values": {
+      "": 8561,
+      "Outside typical range": 154,
+      "Potential transcription error": 10
+    },
+    "has_validity_comment_values": {
+      "False": 8561,
+      "True": 164
+    }
+  },
+  "rejection_reasons_multiple_possible": {
+    "not_ic50": 1848,
+    "non_exact_relation": 427,
+    "data_validity_flag": 164,
+    "not_nm": 76,
+    "missing_or_nonpositive_potency": 76,
+    "outside_predefined_nm_guardrail": 9
+  }
+}
