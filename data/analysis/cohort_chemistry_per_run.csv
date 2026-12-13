@@ -1,0 +1,7 @@
+arm,seed,attempts,parsed,unique,validity_rate,uniqueness_rate_of_parsed,underspecified,underspecification_rate,cns_desirable_rate,median_sa_score,median_mol_weight,median_clogp,median_tpsa,median_n_tetrahedral_sites,mean_spiro_atoms,mean_bridgehead_atoms
+pretrained,42,2000,1995,1479,0.9975,0.7414,341,0.2306,0.19,4.047,451.38,3.394,102.49,2.0,0.325,0.023
+pretrained,43,2000,1997,1493,0.9985,0.7476,311,0.2083,0.1962,4.035,450.97,3.424,102.49,2.0,0.304,0.017
+pretrained,44,2000,1996,1501,0.998,0.752,348,0.2318,0.1979,4.037,450.45,3.42,102.49,2.0,0.312,0.021
+lora,42,2000,1931,1290,0.9655,0.668,598,0.4636,0.2465,4.144,428.43,3.422,90.04,3.0,0.758,0.015
+lora,43,2000,1918,1252,0.959,0.6528,608,0.4856,0.258,4.155,428.82,3.435,89.6,2.0,0.788,0.014
+lora,44,2000,1930,1261,0.965,0.6534,588,0.4663,0.2641,4.137,425.34,3.364,89.86,2.0,0.764,0.011

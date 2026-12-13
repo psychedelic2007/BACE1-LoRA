@@ -1,0 +1,11 @@
+name,arm,rotatable_bonds,rings,aromatic_rings,spiro_atoms,fraction_csp3,n_stereocenters,n_tetrahedral_sites,heavy_atoms,tpsa,clogp,internal_rmsd,dyad_occupancy,dyad_hbond,smiles
+lora_0040,adapted,2,6,2,2,0.4167,2,2,31,107.67,-1.1714,0.9511333333333333,99.859,0.8316666666666667,"CC1(C)Oc2ccc(-c3cccc([C@@]4(C)[NH+]=C4N)c3)cc2[C@]2(COC(N)=[NH+]2)C12COC2"
+lora_0117,adapted,4,7,2,3,0.6071,3,3,39,102.69,1.9795,0.7963666666666667,99.437,0.8276,"CC1(C)Oc2ccc(-c3cnc(F)c([C@]4(CF)C[C@@H](CF)OC5(CC5)C4)n3)cc2[C@]2(COC(N)=[NH+]2)C12COC2"
+lora_0342,adapted,2,5,2,2,0.4583,3,3,33,61.69,3.0681,1.1281,93.34233333333334,0.6055666666666667,"CO[C@H]1CC[C@]2(CC1)Cc1ccc(-c3cc(F)cc(C(F)(F)F)c3)cc1[C@]21[NH+]=C(N)N(C)O1"
+pre_0080,unadapted,5,6,4,0,0.1724,1,1,38,92.21,0.9017,1.9350333333333332,83.55166666666668,0.0,"COc1cccc(-c2cccc([C@@]3(c4cccc(-c5cncnc5)c4)[NH+]=C(N)N4CC(F)(F)C[NH+]=C43)c2)c1"
+pre_0385,unadapted,3,4,3,0,0.25,2,2,33,123.71,1.88,2.1367666666666665,73.23566666666666,0.4531,"C[C@@]1(c2cc(Nc3ncnc4cc(C#N)cnc34)cc(F)c2F)C[C@@H](C(F)(F)F)OC(N)=[NH+]1"
+pre_0452,unadapted,3,4,3,0,0.2727,1,1,33,135.73,1.3833,1.6662666666666668,35.510666666666665,0.18753333333333336,"CC1(C)C(N)=[NH+][C@](C)(c2cc(Nc3ncc(F)c4cc(C#N)cnc34)ccc2F)CS1(=O)=O"
+atabecestat,reference,3,3,2,0,0.1111,1,1,26,105.77,1.2157,1.7915999999999999,85.61033333333332,0.19573333333333331,"C[C@@]1(c2cc(NC(=O)c3ccc(C#N)cn3)ccc2F)C=CSC(N)=[NH+]1"
+elenbecestat,reference,4,4,2,0,0.3684,3,3,30,104.1,1.1779,1.3612,85.26266666666668,0.24526666666666672,"C[C@H]1OC[C@]2(c3cc(NC(=O)c4cnc(C(F)F)cn4)ccc3F)[NH+]=C(N)SC[C@H]12"
+lanabecestat,reference,2,5,2,2,0.4231,3,3,31,74.47,2.3166,1.2937333333333332,69.84400000000001,0.13353333333333334,"CC#Cc1cncc(-c2ccc3c(c2)[C@@]2(N=C(C)C(N)=[NH+]2)[C@]2(CC[C@H](OC)CC2)C3)c1"
+verubecestat,reference,3,3,2,0,0.2353,1,1,28,119.36,-0.5022,1.1038333333333332,50.374,0.034300000000000004,"CN1C(N)=[NH+][C@](C)(c2cc(NC(=O)c3ccc(F)cn3)ccc2F)CS1(=O)=O"

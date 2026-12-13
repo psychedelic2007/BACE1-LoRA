@@ -1,0 +1,8 @@
+descriptor,definition,n_pretrained,n_lora,median_pretrained,median_lora,mean_pretrained,mean_lora,smd_lora_minus_pretrained,auc_lora_over_pretrained,mann_whitney_p,mann_whitney_q,effect_magnitude
+nHA,"Hydrogen-bond acceptors, RDKit Lipinski NumHAcceptors.",4473,3803,6.0,6.0,6.2432,5.8846,-0.2089,0.4403,1.192e-21,1.39e-21,small
+nHD,"Hydrogen-bond donors, RDKit Lipinski NumHDonors.",4473,3803,2.0,2.0,2.3168,1.6563,-0.4331,0.3574,1.11e-129,7.767e-129,small
+nRot,"Rotatable bonds, RDKit NumRotatableBonds.",4473,3803,4.0,3.0,5.4172,3.644,-0.4462,0.3847,8.13e-76,1.897e-75,small
+nRing,"Ring count, size of the smallest set of smallest rings.",4473,3803,4.0,4.0,3.9978,4.3063,0.3018,0.5764,3.317e-36,4.644e-36,small
+Flex,Flexibility. ADMETlab defines this as nRot / nRing. Undefined for acyclic molecules; those are excluded from Flex only and the exclusion count is reported.,4457,3803,1.0,0.8,1.7064,0.9672,-0.294,0.3739,3.938e-88,1.378e-87,small
+nAR,"Aromatic rings, RDKit NumAromaticRings.",4473,3803,2.0,2.0,2.3968,2.1893,-0.287,0.4231,9.124e-44,1.597e-43,small
+Fsp3,Fraction of carbons that are sp3-hybridised.,4473,3803,0.3333,0.3333,0.342,0.35,0.0615,0.524,0.0001682,0.0001682,negligible

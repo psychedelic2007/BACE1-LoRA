@@ -1,0 +1,17 @@
+check,label,adapted,unadapted,reference,n_fail,failures
+mol_pred_loaded,structure readable,0,0,0,0,
+sanitization,sanitisation,0,0,0,0,
+all_atoms_connected,all atoms connected,0,0,0,0,
+no_radicals,no radicals,0,0,0,0,
+passes_valence_checks,valence,0,0,0,0,
+passes_kekulization,kekulisation,0,0,0,0,
+aromatic_ring_flatness,aromatic rings planar,0,0,0,0,
+double_bond_flatness,double bonds planar,0,0,0,0,
+non-aromatic_ring_non-flatness,saturated rings non-planar,0,0,0,0,
+bond_angles,bond angles,0,0,0,0,
+bond_lengths,bond lengths,1,0,0,1,BACE1_LORA_0040__s2
+internal_steric_clash,no internal clash,1,0,0,1,BACE1_LORA_0320
+internal_energy,internal energy ratio,0,2,0,2,BACE1_PRETRAINED_0062;BACE1_PRETRAINED_0477
+minimum_distance_to_protein,no clash with protein,0,0,0,0,
+volume_overlap_with_protein,volume overlap,0,0,0,0,
+protein-ligand_maximum_distance,inside the site,0,0,0,0,

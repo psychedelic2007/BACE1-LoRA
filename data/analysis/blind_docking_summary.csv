@@ -1,0 +1,12 @@
+ligand,top_pose_site,top_pose_score,top_pose_dyad_dist_A,n_poses_catalytic,n_poses_total,best_catalytic,best_other_site,margin_kcal_per_mol,best_catalytic_rank
+"8AP (2OHM co-crystal, CONTROL)",other,-6.712,10.236,7,20,-6.22,-6.712,-0.492,5
+atabecestat,catalytic,-8.024,3.221,17,20,-8.024,-7.83,0.194,1
+elenbecestat,catalytic,-8.511,3.301,12,20,-8.511,-7.964,0.547,1
+lanabecestat,catalytic,-8.792,3.775,14,20,-8.792,-8.121,0.671,1
+verubecestat,catalytic,-7.951,3.333,15,20,-7.951,-7.503,0.448,1
+lora_0040,catalytic,-9.843,2.849,17,20,-9.843,-8.773,1.07,1
+lora_0117,catalytic,-10.043,3.103,20,20,-10.043,,,1
+lora_0342,catalytic,-10.049,3.866,11,20,-10.049,-8.534,1.515,1
+pre_0080,catalytic,-9.743,3.864,20,20,-9.743,,,1
+pre_0385,catalytic,-9.409,3.511,15,20,-9.409,-9.11,0.299,1
+pre_0452,catalytic,-9.354,3.133,19,20,-9.354,-8.576,0.778,1

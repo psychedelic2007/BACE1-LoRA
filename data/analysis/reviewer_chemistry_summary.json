@@ -1,0 +1,40 @@
+{
+  "unadapted": {
+    "n": 496,
+    "pct_charged": 0.0,
+    "pct_charge_amidine_type": 0.0,
+    "pct_charge_unexplained": 0.0,
+    "pct_dication_or_more": 0.0,
+    "pct_any_strain_alert": 0.2,
+    "pct_any_instability_alert": 11.1,
+    "pct_BRENK": 0.0,
+    "pct_PAINS": 0.0,
+    "pct_fully_subst_arom_ring": 0.2,
+    "pct_adjacent_quaternary": 14.7,
+    "pct_any_novel_ring_system": 4.2,
+    "pct_sa_over_4_5": 10.7,
+    "pct_sa_over_6": 0.0,
+    "median_sa": 3.908,
+    "median_quaternary_C": 2,
+    "median_spiro": 0
+  },
+  "adapted": {
+    "n": 500,
+    "pct_charged": 0.0,
+    "pct_charge_amidine_type": 0.0,
+    "pct_charge_unexplained": 0.0,
+    "pct_dication_or_more": 0.0,
+    "pct_any_strain_alert": 1.0,
+    "pct_any_instability_alert": 16.2,
+    "pct_BRENK": 0.0,
+    "pct_PAINS": 0.0,
+    "pct_fully_subst_arom_ring": 0.0,
+    "pct_adjacent_quaternary": 31.8,
+    "pct_any_novel_ring_system": 12.4,
+    "pct_sa_over_4_5": 12.4,
+    "pct_sa_over_6": 0.2,
+    "median_sa": 4.089,
+    "median_quaternary_C": 2,
+    "median_spiro": 0
+  }
+}
