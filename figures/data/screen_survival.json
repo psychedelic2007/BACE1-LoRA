@@ -1,0 +1,458 @@
+{
+  "generated_utc": "2026-11-21T04:45:33.742216+00:00",
+  "question": "Is the warhead enrichment in the docked cohort a property of what LoRA generates, or of which of its molecules survive the drug-likeness screen?",
+  "design": {
+    "stages": "raw unique valid -> passed 2D screen -> selected",
+    "screen": "select_bace1_novel_500.py, default windows (MW 250-600, logP -1 to 5, TPSA <= 160, HBD <= 5, HBA <= 11, rot <= 12, rings <= 7, heavy atoms <= 55, BRENK and PAINS excluded, novelty against frozen milestone-2 reference)",
+    "seeds": "42 from the original run; 43 and 44 screened here with the identical script and windows",
+    "unit": "one unique valid raw molecule per run; arms and seeds never pooled",
+    "multiplicity": "Benjamini-Hochberg across all 18 survival tests"
+  },
+  "screen_pass_rates": [
+    {
+      "arm": "pretrained",
+      "seed": "42",
+      "n_raw": 1479,
+      "n_passed": 504,
+      "pass_rate_pct": 34.08
+    },
+    {
+      "arm": "lora",
+      "seed": "42",
+      "n_raw": 1290,
+      "n_passed": 666,
+      "pass_rate_pct": 51.63
+    },
+    {
+      "arm": "pretrained",
+      "seed": "43",
+      "n_raw": 1493,
+      "n_passed": 526,
+      "pass_rate_pct": 35.23
+    },
+    {
+      "arm": "lora",
+      "seed": "43",
+      "n_raw": 1252,
+      "n_passed": 666,
+      "pass_rate_pct": 53.19
+    },
+    {
+      "arm": "pretrained",
+      "seed": "44",
+      "n_raw": 1501,
+      "n_passed": 538,
+      "pass_rate_pct": 35.84
+    },
+    {
+      "arm": "lora",
+      "seed": "44",
+      "n_raw": 1261,
+      "n_passed": 667,
+      "pass_rate_pct": 52.89
+    }
+  ],
+  "verdicts": {
+    "amidine_any": {
+      "per_seed": {
+        "42": {
+          "raw_rate_pretrained": 80.59,
+          "raw_rate_lora": 90.93,
+          "after_screen_pretrained": 86.31,
+          "after_screen_lora": 94.44,
+          "survival_pretrained": 36.49,
+          "survival_lora": 53.62,
+          "survival_ratio_lora_over_pretrained": 1.469
+        },
+        "43": {
+          "raw_rate_pretrained": 80.11,
+          "raw_rate_lora": 90.81,
+          "after_screen_pretrained": 83.65,
+          "after_screen_lora": 93.39,
+          "survival_pretrained": 36.79,
+          "survival_lora": 54.71,
+          "survival_ratio_lora_over_pretrained": 1.487
+        },
+        "44": {
+          "raw_rate_pretrained": 78.95,
+          "raw_rate_lora": 90.96,
+          "after_screen_pretrained": 80.48,
+          "after_screen_lora": 93.55,
+          "survival_pretrained": 36.54,
+          "survival_lora": 54.4,
+          "survival_ratio_lora_over_pretrained": 1.489
+        }
+      },
+      "raw_gap_lora_minus_pretrained": [
+        10.34,
+        10.7,
+        12.01
+      ],
+      "post_screen_gap_lora_minus_pretrained": [
+        8.13,
+        9.74,
+        13.07
+      ],
+      "raw_gap_direction_consistent": true,
+      "post_screen_gap_direction_consistent": true,
+      "survival_ratio_per_seed": [
+        1.469,
+        1.487,
+        1.489
+      ],
+      "interpretation": "raw and post-screen gaps agree: the difference is in what the models generate"
+    },
+    "cyclic_amidine": {
+      "per_seed": {
+        "42": {
+          "raw_rate_pretrained": 31.98,
+          "raw_rate_lora": 28.6,
+          "after_screen_pretrained": 15.48,
+          "after_screen_lora": 25.53,
+          "survival_pretrained": 16.49,
+          "survival_lora": 46.07,
+          "survival_ratio_lora_over_pretrained": 2.794
+        },
+        "43": {
+          "raw_rate_pretrained": 31.08,
+          "raw_rate_lora": 30.03,
+          "after_screen_pretrained": 15.4,
+          "after_screen_lora": 27.33,
+          "survival_pretrained": 17.46,
+          "survival_lora": 48.4,
+          "survival_ratio_lora_over_pretrained": 2.772
+        },
+        "44": {
+          "raw_rate_pretrained": 29.31,
+          "raw_rate_lora": 30.45,
+          "after_screen_pretrained": 15.99,
+          "after_screen_lora": 28.64,
+          "survival_pretrained": 19.55,
+          "survival_lora": 49.74,
+          "survival_ratio_lora_over_pretrained": 2.544
+        }
+      },
+      "raw_gap_lora_minus_pretrained": [
+        -3.38,
+        -1.05,
+        1.14
+      ],
+      "post_screen_gap_lora_minus_pretrained": [
+        10.05,
+        11.93,
+        12.65
+      ],
+      "raw_gap_direction_consistent": false,
+      "post_screen_gap_direction_consistent": true,
+      "survival_ratio_per_seed": [
+        2.794,
+        2.772,
+        2.544
+      ],
+      "interpretation": "post-screen gap is consistent and larger than the raw gap: the difference is created by the screen, not by generation"
+    },
+    "guanidine": {
+      "per_seed": {
+        "42": {
+          "raw_rate_pretrained": 24.21,
+          "raw_rate_lora": 28.45,
+          "after_screen_pretrained": 15.28,
+          "after_screen_lora": 25.08,
+          "survival_pretrained": 21.51,
+          "survival_lora": 45.5,
+          "survival_ratio_lora_over_pretrained": 2.115
+        },
+        "43": {
+          "raw_rate_pretrained": 21.63,
+          "raw_rate_lora": 29.79,
+          "after_screen_pretrained": 15.02,
+          "after_screen_lora": 27.33,
+          "survival_pretrained": 24.46,
+          "survival_lora": 48.79,
+          "survival_ratio_lora_over_pretrained": 1.995
+        },
+        "44": {
+          "raw_rate_pretrained": 22.85,
+          "raw_rate_lora": 30.45,
+          "after_screen_pretrained": 15.99,
+          "after_screen_lora": 28.64,
+          "survival_pretrained": 25.07,
+          "survival_lora": 49.74,
+          "survival_ratio_lora_over_pretrained": 1.984
+        }
+      },
+      "raw_gap_lora_minus_pretrained": [
+        4.24,
+        8.16,
+        7.6
+      ],
+      "post_screen_gap_lora_minus_pretrained": [
+        9.8,
+        12.31,
+        12.65
+      ],
+      "raw_gap_direction_consistent": true,
+      "post_screen_gap_direction_consistent": true,
+      "survival_ratio_per_seed": [
+        2.115,
+        1.995,
+        1.984
+      ],
+      "interpretation": "post-screen gap is consistent and larger than the raw gap: the difference is created by the screen, not by generation"
+    }
+  },
+  "tests": [
+    {
+      "motif": "amidine_any",
+      "arm": "pretrained",
+      "seed": "42",
+      "raw_rate_pct": 80.59,
+      "passed_rate_pct": 36.49,
+      "survival_with_motif_pct": 36.49,
+      "survival_without_motif_pct": 24.04,
+      "motif_rate_after_screen_pct": 86.31,
+      "odds_ratio_survival": 1.816,
+      "p_value": 5.466093452882093e-05,
+      "bh_q_value": 0.0001229871026898471,
+      "significant_bh_0.05": true
+    },
+    {
+      "motif": "cyclic_amidine",
+      "arm": "pretrained",
+      "seed": "42",
+      "raw_rate_pct": 31.98,
+      "passed_rate_pct": 16.49,
+      "survival_with_motif_pct": 16.49,
+      "survival_without_motif_pct": 42.35,
+      "motif_rate_after_screen_pct": 15.48,
+      "odds_ratio_survival": 0.269,
+      "p_value": 4.63099403040623e-24,
+      "bh_q_value": 8.335789254731214e-23,
+      "significant_bh_0.05": true
+    },
+    {
+      "motif": "guanidine",
+      "arm": "pretrained",
+      "seed": "42",
+      "raw_rate_pct": 24.21,
+      "passed_rate_pct": 21.51,
+      "survival_with_motif_pct": 21.51,
+      "survival_without_motif_pct": 38.09,
+      "motif_rate_after_screen_pct": 15.28,
+      "odds_ratio_survival": 0.445,
+      "p_value": 4.602533247082959e-09,
+      "bh_q_value": 2.0711399611873315e-08,
+      "significant_bh_0.05": true
+    },
+    {
+      "motif": "amidine_any",
+      "arm": "lora",
+      "seed": "42",
+      "raw_rate_pct": 90.93,
+      "passed_rate_pct": 53.62,
+      "survival_with_motif_pct": 53.62,
+      "survival_without_motif_pct": 31.62,
+      "motif_rate_after_screen_pct": 94.44,
+      "odds_ratio_survival": 2.5,
+      "p_value": 6.415480217383222e-06,
+      "bh_q_value": 1.6496949130414e-05,
+      "significant_bh_0.05": true
+    },
+    {
+      "motif": "cyclic_amidine",
+      "arm": "lora",
+      "seed": "42",
+      "raw_rate_pct": 28.6,
+      "passed_rate_pct": 46.07,
+      "survival_with_motif_pct": 46.07,
+      "survival_without_motif_pct": 53.85,
+      "motif_rate_after_screen_pct": 25.53,
+      "odds_ratio_survival": 0.732,
+      "p_value": 0.01361534018120301,
+      "bh_q_value": 0.018852009481665707,
+      "significant_bh_0.05": true
+    },
+    {
+      "motif": "guanidine",
+      "arm": "lora",
+      "seed": "42",
+      "raw_rate_pct": 28.45,
+      "passed_rate_pct": 45.5,
+      "survival_with_motif_pct": 45.5,
+      "survival_without_motif_pct": 54.06,
+      "motif_rate_after_screen_pct": 25.08,
+      "odds_ratio_survival": 0.709,
+      "p_value": 0.0065510386484971235,
+      "bh_q_value": 0.010719881424813475,
+      "significant_bh_0.05": true
+    },
+    {
+      "motif": "amidine_any",
+      "arm": "pretrained",
+      "seed": "43",
+      "raw_rate_pct": 80.11,
+      "passed_rate_pct": 36.79,
+      "survival_with_motif_pct": 36.79,
+      "survival_without_motif_pct": 28.96,
+      "motif_rate_after_screen_pct": 83.65,
+      "odds_ratio_survival": 1.428,
+      "p_value": 0.01199983686420824,
+      "bh_q_value": 0.01799975529631236,
+      "significant_bh_0.05": true
+    },
+    {
+      "motif": "cyclic_amidine",
+      "arm": "pretrained",
+      "seed": "43",
+      "raw_rate_pct": 31.08,
+      "passed_rate_pct": 17.46,
+      "survival_with_motif_pct": 17.46,
+      "survival_without_motif_pct": 43.25,
+      "motif_rate_after_screen_pct": 15.4,
+      "odds_ratio_survival": 0.278,
+      "p_value": 2.5247220594289336e-23,
+      "bh_q_value": 2.2722498534860403e-22,
+      "significant_bh_0.05": true
+    },
+    {
+      "motif": "guanidine",
+      "arm": "pretrained",
+      "seed": "43",
+      "raw_rate_pct": 21.63,
+      "passed_rate_pct": 24.46,
+      "survival_with_motif_pct": 24.46,
+      "survival_without_motif_pct": 38.21,
+      "motif_rate_after_screen_pct": 15.02,
+      "odds_ratio_survival": 0.524,
+      "p_value": 3.796498225211075e-06,
+      "bh_q_value": 1.1389494675633223e-05,
+      "significant_bh_0.05": true
+    },
+    {
+      "motif": "amidine_any",
+      "arm": "lora",
+      "seed": "43",
+      "raw_rate_pct": 90.81,
+      "passed_rate_pct": 54.71,
+      "survival_with_motif_pct": 54.71,
+      "survival_without_motif_pct": 38.26,
+      "motif_rate_after_screen_pct": 93.39,
+      "odds_ratio_survival": 1.949,
+      "p_value": 0.0008249035882004654,
+      "bh_q_value": 0.0014848264587608378,
+      "significant_bh_0.05": true
+    },
+    {
+      "motif": "cyclic_amidine",
+      "arm": "lora",
+      "seed": "43",
+      "raw_rate_pct": 30.03,
+      "passed_rate_pct": 48.4,
+      "survival_with_motif_pct": 48.4,
+      "survival_without_motif_pct": 55.25,
+      "motif_rate_after_screen_pct": 27.33,
+      "odds_ratio_survival": 0.76,
+      "p_value": 0.026354907273858277,
+      "bh_q_value": 0.03388488078067493,
+      "significant_bh_0.05": true
+    },
+    {
+      "motif": "guanidine",
+      "arm": "lora",
+      "seed": "43",
+      "raw_rate_pct": 29.79,
+      "passed_rate_pct": 48.79,
+      "survival_with_motif_pct": 48.79,
+      "survival_without_motif_pct": 55.06,
+      "motif_rate_after_screen_pct": 27.33,
+      "odds_ratio_survival": 0.778,
+      "p_value": 0.04747133019640384,
+      "bh_q_value": 0.056965596235684604,
+      "significant_bh_0.05": false
+    },
+    {
+      "motif": "amidine_any",
+      "arm": "pretrained",
+      "seed": "44",
+      "raw_rate_pct": 78.95,
+      "passed_rate_pct": 36.54,
+      "survival_with_motif_pct": 36.54,
+      "survival_without_motif_pct": 33.23,
+      "motif_rate_after_screen_pct": 80.48,
+      "odds_ratio_survival": 1.157,
+      "p_value": 0.2911857487727778,
+      "bh_q_value": 0.2911857487727778,
+      "significant_bh_0.05": false
+    },
+    {
+      "motif": "cyclic_amidine",
+      "arm": "pretrained",
+      "seed": "44",
+      "raw_rate_pct": 29.31,
+      "passed_rate_pct": 19.55,
+      "survival_with_motif_pct": 19.55,
+      "survival_without_motif_pct": 42.6,
+      "motif_rate_after_screen_pct": 15.99,
+      "odds_ratio_survival": 0.327,
+      "p_value": 3.0700816681503717e-18,
+      "bh_q_value": 1.842049000890223e-17,
+      "significant_bh_0.05": true
+    },
+    {
+      "motif": "guanidine",
+      "arm": "pretrained",
+      "seed": "44",
+      "raw_rate_pct": 22.85,
+      "passed_rate_pct": 25.07,
+      "survival_with_motif_pct": 25.07,
+      "survival_without_motif_pct": 39.03,
+      "motif_rate_after_screen_pct": 15.99,
+      "odds_ratio_survival": 0.523,
+      "p_value": 1.9235138172666277e-06,
+      "bh_q_value": 6.9246497421598605e-06,
+      "significant_bh_0.05": true
+    },
+    {
+      "motif": "amidine_any",
+      "arm": "lora",
+      "seed": "44",
+      "raw_rate_pct": 90.96,
+      "passed_rate_pct": 54.4,
+      "survival_with_motif_pct": 54.4,
+      "survival_without_motif_pct": 37.72,
+      "motif_rate_after_screen_pct": 93.55,
+      "odds_ratio_survival": 1.97,
+      "p_value": 0.0007762188793789504,
+      "bh_q_value": 0.0014848264587608378,
+      "significant_bh_0.05": true
+    },
+    {
+      "motif": "cyclic_amidine",
+      "arm": "lora",
+      "seed": "44",
+      "raw_rate_pct": 30.45,
+      "passed_rate_pct": 49.74,
+      "survival_with_motif_pct": 49.74,
+      "survival_without_motif_pct": 54.28,
+      "motif_rate_after_screen_pct": 28.64,
+      "odds_ratio_survival": 0.834,
+      "p_value": 0.14165578809332507,
+      "bh_q_value": 0.1499884815105795,
+      "significant_bh_0.05": false
+    },
+    {
+      "motif": "guanidine",
+      "arm": "lora",
+      "seed": "44",
+      "raw_rate_pct": 30.45,
+      "passed_rate_pct": 49.74,
+      "survival_with_motif_pct": 49.74,
+      "survival_without_motif_pct": 54.28,
+      "motif_rate_after_screen_pct": 28.64,
+      "odds_ratio_survival": 0.834,
+      "p_value": 0.14165578809332507,
+      "bh_q_value": 0.1499884815105795,
+      "significant_bh_0.05": false
+    }
+  ]
+}

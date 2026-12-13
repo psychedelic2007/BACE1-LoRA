@@ -1,0 +1,657 @@
+{
+  "generated_utc": "2026-11-14T22:22:30.978198+00:00",
+  "script_sha256": "5462905c163e937ccb079d449a6ac66fe5ca2e7e9427f4c6369853d940ca8330",
+  "design": {
+    "question": "Does LoRA fine-tuning make DrugGPT produce ligands more likely to bind BACE1?",
+    "unit_of_analysis": "parent molecule, median across enumerated stereoisomers; n = parents. POLICY.md A3.",
+    "receptor": "2OHM chain A, box 24 A, Vina 1.2.7, exhaustiveness 32",
+    "redock_validation": "8AP top pose 1.149 A from crystal, all 20 poses under 2.0 A",
+    "size_confound": "Vina score is extensive in heavy-atom count, so raw score is not interpretable without the size distributions beside it. In this run the two cohorts happen to be closely size-matched (see fig3 and the heavy_atoms contrast), which is a result, not an assumption: it was checked, not presumed. Lead with the size-matched arm effect from the linear model, and report raw score and ligand efficiency beside it. If the three disagree, report the disagreement.",
+    "comparators": "four clinical BACE1 inhibitors and the 2OHM co-crystal fragment, n = 1 each, reference points only and never tested as a group",
+    "scores_are_ranks": "Vina scores are not binding free energies and do not reliably predict activity. No potency claim is made. Verubecestat, atabecestat and lanabecestat all score well here and all failed clinically."
+  },
+  "distributions": {
+    "pretrained": {
+      "vina_median": {
+        "n": 200,
+        "mean": -8.1462,
+        "sd": 0.6462,
+        "min": -9.624,
+        "q25": -8.5815,
+        "median": -8.1945,
+        "q75": -7.8445,
+        "max": -5.7115
+      },
+      "le_median": {
+        "n": 200,
+        "mean": 0.2734,
+        "sd": 0.0353,
+        "min": 0.1436,
+        "q25": 0.2531,
+        "median": 0.2737,
+        "q75": 0.2943,
+        "max": 0.4239
+      },
+      "vina_best": {
+        "n": 200,
+        "mean": -8.1808,
+        "sd": 0.6543,
+        "min": -9.767,
+        "q25": -8.6055,
+        "median": -8.204,
+        "q75": -7.872,
+        "max": -5.889
+      },
+      "heavy_atoms": {
+        "n": 200,
+        "mean": 30.245,
+        "sd": 4.18,
+        "min": 14.0,
+        "q25": 28.0,
+        "median": 30.0,
+        "q75": 32.0,
+        "max": 43.0
+      },
+      "mol_weight": {
+        "n": 200,
+        "mean": 433.0047,
+        "sd": 58.439,
+        "min": 254.151,
+        "q25": 394.23,
+        "median": 430.169,
+        "q75": 472.088,
+        "max": 588.769
+      },
+      "sa_score": {
+        "n": 200,
+        "mean": 4.3513,
+        "sd": 0.529,
+        "min": 2.187,
+        "q25": 4.0305,
+        "median": 4.376,
+        "q75": 4.6885,
+        "max": 5.867
+      },
+      "dyad_both_frac": {
+        "n": 200,
+        "mean": 0.6475,
+        "sd": 0.4471,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 1.0,
+        "q75": 1.0,
+        "max": 1.0
+      },
+      "n_isomers_docked": {
+        "n": 200,
+        "mean": 1.36,
+        "sd": 0.7896,
+        "min": 1.0,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 2.0,
+        "max": 8.0
+      }
+    },
+    "lora": {
+      "vina_median": {
+        "n": 200,
+        "mean": -8.1559,
+        "sd": 0.6441,
+        "min": -9.9065,
+        "q25": -8.5753,
+        "median": -8.1743,
+        "q75": -7.7877,
+        "max": -6.07
+      },
+      "le_median": {
+        "n": 200,
+        "mean": 0.2773,
+        "sd": 0.0311,
+        "min": 0.1865,
+        "q25": 0.2573,
+        "median": 0.2768,
+        "q75": 0.2985,
+        "max": 0.3545
+      },
+      "vina_best": {
+        "n": 200,
+        "mean": -8.2383,
+        "sd": 0.6949,
+        "min": -10.1,
+        "q25": -8.646,
+        "median": -8.242,
+        "q75": -7.829,
+        "max": -6.07
+      },
+      "heavy_atoms": {
+        "n": 200,
+        "mean": 29.76,
+        "sd": 3.8856,
+        "min": 20.0,
+        "q25": 27.0,
+        "median": 30.0,
+        "q75": 32.0,
+        "max": 40.0
+      },
+      "mol_weight": {
+        "n": 200,
+        "mean": 420.5946,
+        "sd": 51.6426,
+        "min": 270.252,
+        "q25": 389.1748,
+        "median": 419.1475,
+        "q75": 449.7553,
+        "max": 546.505
+      },
+      "sa_score": {
+        "n": 200,
+        "mean": 4.4034,
+        "sd": 0.5208,
+        "min": 2.309,
+        "q25": 4.0765,
+        "median": 4.42,
+        "q75": 4.7055,
+        "max": 6.281
+      },
+      "dyad_both_frac": {
+        "n": 200,
+        "mean": 0.6875,
+        "sd": 0.3897,
+        "min": 0.0,
+        "q25": 0.5,
+        "median": 1.0,
+        "q75": 1.0,
+        "max": 1.0
+      },
+      "n_isomers_docked": {
+        "n": 200,
+        "mean": 1.84,
+        "sd": 1.4369,
+        "min": 1.0,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 2.0,
+        "max": 8.0
+      }
+    }
+  },
+  "tests": [
+    {
+      "metric": "vina_median",
+      "label": "parent-median Vina score (kcal/mol)",
+      "better_is": "lower",
+      "n_pretrained": 200,
+      "n_lora": 200,
+      "median_pretrained": -8.1945,
+      "median_lora": -8.1743,
+      "median_difference_lora_minus_pretrained": 0.0202,
+      "median_difference_ci95": [
+        -0.1285,
+        0.136
+      ],
+      "cliffs_delta": 0.0096,
+      "smd": -0.015,
+      "mann_whitney_p": 0.8681,
+      "ks_D": 0.065,
+      "ks_p": 0.7934,
+      "mann_whitney_q": 0.8681,
+      "ks_q": 0.7934
+    },
+    {
+      "metric": "le_median",
+      "label": "parent-median ligand efficiency",
+      "better_is": "higher",
+      "n_pretrained": 200,
+      "n_lora": 200,
+      "median_pretrained": 0.2737,
+      "median_lora": 0.2768,
+      "median_difference_lora_minus_pretrained": 0.0032,
+      "median_difference_ci95": [
+        -0.0038,
+        0.0108
+      ],
+      "cliffs_delta": 0.0711,
+      "smd": 0.1169,
+      "mann_whitney_p": 0.2189,
+      "ks_D": 0.085,
+      "ks_p": 0.4663,
+      "mann_whitney_q": 0.4698,
+      "ks_q": 0.7541
+    },
+    {
+      "metric": "heavy_atoms",
+      "label": "heavy atoms (confounder)",
+      "better_is": "n/a",
+      "n_pretrained": 200,
+      "n_lora": 200,
+      "median_pretrained": 30.0,
+      "median_lora": 30.0,
+      "median_difference_lora_minus_pretrained": 0.0,
+      "median_difference_ci95": [
+        -2.0,
+        0.0
+      ],
+      "cliffs_delta": -0.0685,
+      "smd": -0.1202,
+      "mann_whitney_p": 0.2349,
+      "ks_D": 0.075,
+      "ks_p": 0.6284,
+      "mann_whitney_q": 0.4698,
+      "ks_q": 0.7541
+    },
+    {
+      "metric": "mol_weight",
+      "label": "molecular weight (confounder)",
+      "better_is": "n/a",
+      "n_pretrained": 200,
+      "n_lora": 200,
+      "median_pretrained": 430.169,
+      "median_lora": 419.1475,
+      "median_difference_lora_minus_pretrained": -11.0215,
+      "median_difference_ci95": [
+        -23.7661,
+        -1.3625
+      ],
+      "cliffs_delta": -0.125,
+      "smd": -0.225,
+      "mann_whitney_p": 0.03069,
+      "ks_D": 0.14,
+      "ks_p": 0.03956,
+      "mann_whitney_q": 0.1841,
+      "ks_q": 0.2374
+    },
+    {
+      "metric": "sa_score",
+      "label": "synthetic accessibility (lower=easier)",
+      "better_is": "lower",
+      "n_pretrained": 200,
+      "n_lora": 200,
+      "median_pretrained": 4.376,
+      "median_lora": 4.42,
+      "median_difference_lora_minus_pretrained": 0.044,
+      "median_difference_ci95": [
+        -0.0675,
+        0.162
+      ],
+      "cliffs_delta": 0.052,
+      "smd": 0.0994,
+      "mann_whitney_p": 0.3686,
+      "ks_D": 0.075,
+      "ks_p": 0.6284,
+      "mann_whitney_q": 0.5529,
+      "ks_q": 0.7541
+    },
+    {
+      "metric": "dyad_both_frac",
+      "label": "fraction of isomers engaging both aspartates",
+      "better_is": "higher",
+      "n_pretrained": 200,
+      "n_lora": 200,
+      "median_pretrained": 1.0,
+      "median_lora": 1.0,
+      "median_difference_lora_minus_pretrained": 0.0,
+      "median_difference_ci95": [
+        -0.25,
+        0.0
+      ],
+      "cliffs_delta": 0.0107,
+      "smd": 0.0954,
+      "mann_whitney_p": 0.8368,
+      "ks_D": 0.105,
+      "ks_p": 0.2205,
+      "mann_whitney_q": 0.8681,
+      "ks_q": 0.6615
+    }
+  ],
+  "size_matched_models": {
+    "vina_median": {
+      "_model": "vina_median ~ heavy_atoms_centred * arm",
+      "_interpretation": "arm_lora is the LoRA-minus-pretrained difference in vina_median AT THE MEAN HEAVY-ATOM COUNT of the pooled cohorts, i.e. the size-matched arm effect. More negative is better for Vina score. The interaction term tests whether the two arms have different score-versus-size slopes; if it is significant, the single arm_lora number is an average over a size-dependent effect and must be read with the figure.",
+      "_mean_heavy_atoms": 30.0,
+      "_n": 400,
+      "_r_squared": 0.1914,
+      "terms": {
+        "intercept": {
+          "estimate": -8.1328,
+          "std_error": 0.0412,
+          "t": -197.426,
+          "p": 0.0
+        },
+        "heavy_atoms_centred": {
+          "estimate": -0.0551,
+          "std_error": 0.0099,
+          "t": -5.585,
+          "p": 4.355e-08
+        },
+        "arm_lora": {
+          "estimate": -0.0434,
+          "std_error": 0.0583,
+          "t": -0.745,
+          "p": 0.4569
+        },
+        "heavy_x_arm_interaction": {
+          "estimate": -0.0288,
+          "std_error": 0.0145,
+          "t": -1.99,
+          "p": 0.04726
+        }
+      }
+    },
+    "le_median": {
+      "_model": "le_median ~ heavy_atoms_centred * arm",
+      "_interpretation": "arm_lora is the LoRA-minus-pretrained difference in le_median AT THE MEAN HEAVY-ATOM COUNT of the pooled cohorts, i.e. the size-matched arm effect. More negative is better for Vina score. The interaction term tests whether the two arms have different score-versus-size slopes; if it is significant, the single arm_lora number is an average over a size-dependent effect and must be read with the figure.",
+      "_mean_heavy_atoms": 30.0,
+      "_n": 400,
+      "_r_squared": 0.6881,
+      "terms": {
+        "intercept": {
+          "estimate": 0.2752,
+          "std_error": 0.0013,
+          "t": 208.252,
+          "p": 0.0
+        },
+        "heavy_atoms_centred": {
+          "estimate": -0.0071,
+          "std_error": 0.0003,
+          "t": -22.521,
+          "p": 6.699e-73
+        },
+        "arm_lora": {
+          "estimate": 0.0006,
+          "std_error": 0.0019,
+          "t": 0.316,
+          "p": 0.7522
+        },
+        "heavy_x_arm_interaction": {
+          "estimate": 0.0006,
+          "std_error": 0.0005,
+          "t": 1.395,
+          "p": 0.1639
+        }
+      }
+    }
+  },
+  "comparator_drugs": {
+    "atabecestat": {
+      "vina_median": -8.278,
+      "ligand_efficiency": 0.3184,
+      "heavy_atoms": 26,
+      "engages_both_aspartates": true,
+      "fraction_of_pretrained_scoring_better": 0.415,
+      "fraction_of_lora_scoring_better": 0.43,
+      "fraction_of_pretrained_better_LE": 0.075,
+      "fraction_of_lora_better_LE": 0.095
+    },
+    "elenbecestat": {
+      "vina_median": -8.523,
+      "ligand_efficiency": 0.2841,
+      "heavy_atoms": 30,
+      "engages_both_aspartates": true,
+      "fraction_of_pretrained_scoring_better": 0.26,
+      "fraction_of_lora_scoring_better": 0.285,
+      "fraction_of_pretrained_better_LE": 0.375,
+      "fraction_of_lora_better_LE": 0.415
+    },
+    "lanabecestat": {
+      "vina_median": -8.745,
+      "ligand_efficiency": 0.2821,
+      "heavy_atoms": 31,
+      "engages_both_aspartates": true,
+      "fraction_of_pretrained_scoring_better": 0.175,
+      "fraction_of_lora_scoring_better": 0.17,
+      "fraction_of_pretrained_better_LE": 0.41,
+      "fraction_of_lora_better_LE": 0.44
+    },
+    "verubecestat": {
+      "vina_median": -7.928,
+      "ligand_efficiency": 0.2831,
+      "heavy_atoms": 28,
+      "engages_both_aspartates": false,
+      "fraction_of_pretrained_scoring_better": 0.67,
+      "fraction_of_lora_scoring_better": 0.67,
+      "fraction_of_pretrained_better_LE": 0.39,
+      "fraction_of_lora_better_LE": 0.42
+    }
+  },
+  "dyad_engagement": {
+    "cutoff_A": 4.0,
+    "cutoff_note": "4.0 A is a convention, not a measurement. fig4 shows the comparison across 3.0-6.0 A; a conclusion that holds at only one cutoff is not a conclusion.",
+    "pretrained": {
+      "candidate_level_fraction_both": 0.636,
+      "parents_all_isomers_engage": 118,
+      "parents_no_isomer_engages": 58
+    },
+    "lora": {
+      "candidate_level_fraction_both": 0.6821,
+      "parents_all_isomers_engage": 107,
+      "parents_no_isomer_engages": 38
+    }
+  },
+  "top_hits": {
+    "pretrained": [
+      {
+        "parent_candidate_id": "BACE1_PRETRAINED_0080",
+        "vina_median": -9.624,
+        "le_median": 0.2533,
+        "heavy_atoms": 38.0,
+        "dyad_both_frac": 0.5,
+        "n_isomers_docked": 2,
+        "sa_score": 4.253,
+        "representative_smiles": "COc1cccc(-c2cccc([C@]3(c4cccc(-c5cncnc5)c4)[NH+]=C(N)N4CC(F)(F)C[NH+]=C43)c2)c1"
+      },
+      {
+        "parent_candidate_id": "BACE1_PRETRAINED_0385",
+        "vina_median": -9.447,
+        "le_median": 0.2863,
+        "heavy_atoms": 33.0,
+        "dyad_both_frac": 0.0,
+        "n_isomers_docked": 1,
+        "sa_score": 4.473,
+        "representative_smiles": "C[C@@]1(c2cc(Nc3ncnc4cc(C#N)cnc34)cc(F)c2F)C[C@@H](C(F)(F)F)OC(N)=[NH+]1"
+      },
+      {
+        "parent_candidate_id": "BACE1_PRETRAINED_0452",
+        "vina_median": -9.392,
+        "le_median": 0.2846,
+        "heavy_atoms": 33.0,
+        "dyad_both_frac": 1.0,
+        "n_isomers_docked": 1,
+        "sa_score": 4.231,
+        "representative_smiles": "CC1(C)C(N)=[NH+][C@](C)(c2cc(Nc3ncc(F)c4cc(C#N)cnc34)ccc2F)CS1(=O)=O"
+      },
+      {
+        "parent_candidate_id": "BACE1_PRETRAINED_0148",
+        "vina_median": -9.339,
+        "le_median": 0.3592,
+        "heavy_atoms": 26.0,
+        "dyad_both_frac": 0.0,
+        "n_isomers_docked": 1,
+        "sa_score": 4.773,
+        "representative_smiles": "C[C@H]1C[C@@]2(CC(F)(F)C(N)=[NH+]2)c2cc(-c3cc(Cl)cc(C#N)c3)ccc21"
+      },
+      {
+        "parent_candidate_id": "BACE1_PRETRAINED_0057",
+        "vina_median": -9.334,
+        "le_median": 0.3111,
+        "heavy_atoms": 30.0,
+        "dyad_both_frac": 0.5,
+        "n_isomers_docked": 2,
+        "sa_score": 4.976,
+        "representative_smiles": "CC1=N[C@@]2([NH+]=C1N)c1cc(-c3cncc(C#N)c3)ccc1CC21CCC(F)(F)CC1"
+      },
+      {
+        "parent_candidate_id": "BACE1_PRETRAINED_0333",
+        "vina_median": -9.2795,
+        "le_median": 0.32,
+        "heavy_atoms": 29.0,
+        "dyad_both_frac": 0.5,
+        "n_isomers_docked": 4,
+        "sa_score": 4.65,
+        "representative_smiles": "CC1=N[C@@]2([NH+]=C1N)c1cc(-c3cccc(C#N)c3)ccc1C[C@]21CC[C@@H](O)CC1"
+      },
+      {
+        "parent_candidate_id": "BACE1_PRETRAINED_0332",
+        "vina_median": -9.277,
+        "le_median": 0.2899,
+        "heavy_atoms": 32.0,
+        "dyad_both_frac": 0.0,
+        "n_isomers_docked": 1,
+        "sa_score": 4.368,
+        "representative_smiles": "C[C@@]1(c2cc(Nc3ncnc4cc(C#N)cnc34)ccc2F)C[C@@H](C(F)(F)F)OC(N)=[NH+]1"
+      },
+      {
+        "parent_candidate_id": "BACE1_PRETRAINED_0458",
+        "vina_median": -9.2345,
+        "le_median": 0.3078,
+        "heavy_atoms": 30.0,
+        "dyad_both_frac": 0.5,
+        "n_isomers_docked": 2,
+        "sa_score": 4.766,
+        "representative_smiles": "CC1(C)Oc2ccc(-c3cccc(OC(F)F)c3)cc2[C@@]2(COC(N)=[NH+]2)C12COC2"
+      },
+      {
+        "parent_candidate_id": "BACE1_PRETRAINED_0189",
+        "vina_median": -9.157,
+        "le_median": 0.3052,
+        "heavy_atoms": 30.0,
+        "dyad_both_frac": 0.0,
+        "n_isomers_docked": 2,
+        "sa_score": 4.836,
+        "representative_smiles": "COc1cc(C#N)cc(-c2ccc3c(c2)[C@@]2(COC(N)=[NH+]2)C2(COC2)C(C)(C)O3)c1"
+      },
+      {
+        "parent_candidate_id": "BACE1_PRETRAINED_0296",
+        "vina_median": -9.142,
+        "le_median": 0.2539,
+        "heavy_atoms": 36.0,
+        "dyad_both_frac": 1.0,
+        "n_isomers_docked": 1,
+        "sa_score": 5.363,
+        "representative_smiles": "C[C@@H]1[C@@H](F)CCN1C(=O)[C@]12C[C@H]1[C@@](C)(c1cc(/C=C(\\F)c3ccc(C#N)cn3)ccc1F)[NH+]=C(N)S2"
+      }
+    ],
+    "lora": [
+      {
+        "parent_candidate_id": "BACE1_LORA_0117",
+        "vina_median": -9.9065,
+        "le_median": 0.254,
+        "heavy_atoms": 39.0,
+        "dyad_both_frac": 0.75,
+        "n_isomers_docked": 4,
+        "sa_score": 6.281,
+        "representative_smiles": "CC1(C)Oc2ccc(-c3cnc(F)c([C@]4(CF)C[C@H](CF)OC5(CC5)C4)n3)cc2[C@]2(COC(N)=[NH+]2)C12COC2"
+      },
+      {
+        "parent_candidate_id": "BACE1_LORA_0342",
+        "vina_median": -9.622,
+        "le_median": 0.2916,
+        "heavy_atoms": 33.0,
+        "dyad_both_frac": 0.75,
+        "n_isomers_docked": 4,
+        "sa_score": 4.785,
+        "representative_smiles": "CO[C@H]1CC[C@@]2(CC1)Cc1ccc(-c3cc(F)cc(C(F)(F)F)c3)cc1[C@@]21[NH+]=C(N)N(C)O1"
+      },
+      {
+        "parent_candidate_id": "BACE1_LORA_0040",
+        "vina_median": -9.594,
+        "le_median": 0.3095,
+        "heavy_atoms": 31.0,
+        "dyad_both_frac": 1.0,
+        "n_isomers_docked": 4,
+        "sa_score": 5.579,
+        "representative_smiles": "CC1(C)Oc2ccc(-c3cccc([C@]4(C)[NH+]=C4N)c3)cc2[C@]2(COC(N)=[NH+]2)C12COC2"
+      },
+      {
+        "parent_candidate_id": "BACE1_LORA_0074",
+        "vina_median": -9.5725,
+        "le_median": 0.2901,
+        "heavy_atoms": 33.0,
+        "dyad_both_frac": 0.5,
+        "n_isomers_docked": 2,
+        "sa_score": 4.609,
+        "representative_smiles": "C[C@@]1(c2cc(NC(=O)c3ccc(C#N)cn3)ccc2F)COC2(CCC(F)(F)CC2)[NH+]=C1N"
+      },
+      {
+        "parent_candidate_id": "BACE1_LORA_0300",
+        "vina_median": -9.446,
+        "le_median": 0.2422,
+        "heavy_atoms": 39.0,
+        "dyad_both_frac": 0.75,
+        "n_isomers_docked": 4,
+        "sa_score": 4.658,
+        "representative_smiles": "COc1cc(CN2C(=O)[C@]3([NH+]=C2N)c2cc(-c4cccc(C#N)c4)ccc2C[C@]32CC[C@@H](OC)CC2)ccn1"
+      },
+      {
+        "parent_candidate_id": "BACE1_LORA_0145",
+        "vina_median": -9.3285,
+        "le_median": 0.3332,
+        "heavy_atoms": 28.0,
+        "dyad_both_frac": 0.5,
+        "n_isomers_docked": 2,
+        "sa_score": 4.79,
+        "representative_smiles": "CC1(C)Oc2ccc(-c3cccc(C#N)c3)cc2[C@@]2(COC(N)=[NH+]2)C12COC2"
+      },
+      {
+        "parent_candidate_id": "BACE1_LORA_0273",
+        "vina_median": -9.2415,
+        "le_median": 0.2567,
+        "heavy_atoms": 36.0,
+        "dyad_both_frac": 1.0,
+        "n_isomers_docked": 2,
+        "sa_score": 4.231,
+        "representative_smiles": "NC1=[NH+][C@@](c2cccc(NC(=O)c3ccc(F)cn3)c2)(c2cccc(-c3cncnc3)c2)C2(CC2)O1"
+      },
+      {
+        "parent_candidate_id": "BACE1_LORA_0403",
+        "vina_median": -9.237,
+        "le_median": 0.2639,
+        "heavy_atoms": 35.0,
+        "dyad_both_frac": 1.0,
+        "n_isomers_docked": 2,
+        "sa_score": 4.893,
+        "representative_smiles": "CN1C(=O)[C@]2([NH+]=C1N)c1cc(-c3cncc(C(F)(F)F)c3)ccc1C[C@]21CC[C@@H](OC(F)F)CC1"
+      },
+      {
+        "parent_candidate_id": "BACE1_LORA_0479",
+        "vina_median": -9.229,
+        "le_median": 0.3182,
+        "heavy_atoms": 29.0,
+        "dyad_both_frac": 0.0,
+        "n_isomers_docked": 2,
+        "sa_score": 4.27,
+        "representative_smiles": "CN1C(=O)[C@]2(CC(C)(C)Cc3ccc(-c4cccc(OC(F)F)c4)cc32)[NH+]=C1N"
+      },
+      {
+        "parent_candidate_id": "BACE1_LORA_0419",
+        "vina_median": -9.2025,
+        "le_median": 0.2487,
+        "heavy_atoms": 37.0,
+        "dyad_both_frac": 1.0,
+        "n_isomers_docked": 4,
+        "sa_score": 4.872,
+        "representative_smiles": "CO[C@H]1CC[C@@]2(CC1)Cc1ccc(-c3cc(F)cc(C#N)c3)cc1[C@@]21[NH+]=C(N)N(Cc2cscn2)C1=O"
+      }
+    ]
+  },
+  "figures": {
+    "fig1_score_and_efficiency": "main comparison, both metrics",
+    "fig2_ecdf": "full distributions, no binning choice",
+    "fig3_size_confound": "score-vs-size and the size mismatch",
+    "fig4_dyad_engagement": "dyad contact with cutoff sensitivity",
+    "fig5_isomer_aggregation": "justifies median-not-best (A3)",
+    "fig6_top_hits": "top parents per arm vs the clinical band"
+  },
+  "limitations": [
+    "Docking scores are ranks, not affinities, and do not reliably predict activity.",
+    "2OHM is a 2.70 A fragment-bound structure; BACE1's flap is induced-fit, so the pocket conformation was selected by a 200 Da fragment rather than by drug-like ligands. The redock validates the protocol on that fragment, not pose accuracy for 400-450 Da molecules.",
+    "A single receptor conformation. No ensemble docking, so induced-fit effects are entirely unmodelled.",
+    "Heavy-atom count is a confounder for Vina score in principle. Here the cohorts turned out closely size-matched (median 30 vs 30), so the confound is small, but it is still carried through the linear model and ligand efficiency rather than waved away.",
+    "Rigid receptor, no explicit waters, no protein flexibility.",
+    "Dyad protonation was not varied; Vina is empirical and largely insensitive to it, but that will not hold for MD or MM-GBSA."
+  ],
+  "sources": {
+    "bace1_docking/all_parents.csv": "93217137469573d64d4cc503142079788e5d0cfea9698367724d65af873f6031",
+    "bace1_docking/all_candidates.csv": "31f4c251da6bcd026ced20d7f430da7ac1359585f751d97d86877b35a4eb9090"
+  }
+}

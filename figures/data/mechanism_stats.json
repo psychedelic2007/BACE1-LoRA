@@ -1,0 +1,123 @@
+{
+  "n_ligands": 8,
+  "equil_discard_ns": 10.0,
+  "primary_cutoff_A": 3.0,
+  "predictors": {
+    "ligand RMSD": {
+      "column": "lig_rmsd",
+      "spearman_r": -0.833,
+      "spearman_p": 0.010175540123456752,
+      "pearson_r": -0.908,
+      "pearson_p": 0.0018374916435907175
+    },
+    "ligand RMSD s.d.": {
+      "column": "lig_rmsd_sd",
+      "spearman_r": -0.476,
+      "spearman_p": 0.23293553465009798,
+      "pearson_r": -0.835,
+      "pearson_p": 0.00992734409774615
+    },
+    "backbone RMSD": {
+      "column": "bb_rmsd",
+      "spearman_r": -0.095,
+      "spearman_p": 0.8225054302036114,
+      "pearson_r": -0.226,
+      "pearson_p": 0.5908815150926974
+    },
+    "flap RMSF": {
+      "column": "flap_rmsf",
+      "spearman_r": -0.762,
+      "spearman_p": 0.028004939153071805,
+      "pearson_r": -0.775,
+      "pearson_p": 0.023868695608908686
+    },
+    "fsp3": {
+      "column": "fsp3",
+      "spearman_r": 0.357,
+      "spearman_p": 0.38512064355625614,
+      "pearson_r": 0.308,
+      "pearson_p": 0.4579740903330381
+    },
+    "spiro atoms": {
+      "column": "spiro",
+      "spearman_r": 0.587,
+      "spearman_p": 0.12619195050306126,
+      "pearson_r": 0.487,
+      "pearson_p": 0.22113847619583155
+    },
+    "rotatable bonds": {
+      "column": "rot_bonds",
+      "spearman_r": -0.175,
+      "spearman_p": 0.6781265572144682,
+      "pearson_r": -0.07,
+      "pearson_p": 0.8684640198709189
+    },
+    "heavy atoms": {
+      "column": "heavy_atoms",
+      "spearman_r": 0.0,
+      "spearman_p": 1.0,
+      "pearson_r": -0.009,
+      "pearson_p": 0.9838649564223678
+    },
+    "Vina score": {
+      "column": "vina",
+      "spearman_r": -0.643,
+      "spearman_p": 0.08555889101267325,
+      "pearson_r": -0.205,
+      "pearson_p": 0.6260280363273388
+    }
+  },
+  "arm_contrast": {
+    "occ_primary": {
+      "lora_mean": 97.884,
+      "pretrained_mean": 68.605,
+      "mann_whitney_p": 0.1,
+      "complete_separation": true,
+      "n_per_arm": [
+        3,
+        3
+      ]
+    },
+    "occ_3.5": {
+      "lora_mean": 99.683,
+      "pretrained_mean": 86.335,
+      "mann_whitney_p": 0.1,
+      "complete_separation": true,
+      "n_per_arm": [
+        3,
+        3
+      ]
+    },
+    "lig_rmsd": {
+      "lora_mean": 2.05,
+      "pretrained_mean": 3.767,
+      "mann_whitney_p": 0.1,
+      "complete_separation": true,
+      "n_per_arm": [
+        3,
+        3
+      ]
+    },
+    "fsp3": {
+      "lora_mean": 0.494,
+      "pretrained_mean": 0.232,
+      "mann_whitney_p": 0.1,
+      "complete_separation": true,
+      "n_per_arm": [
+        3,
+        3
+      ]
+    },
+    "spiro": {
+      "lora_mean": 2.333,
+      "pretrained_mean": 0.0,
+      "mann_whitney_p": 0.05934643879191985,
+      "complete_separation": true,
+      "n_per_arm": [
+        3,
+        3
+      ]
+    }
+  },
+  "note_on_p": "With 3 ligands per arm the exact two-sided rank-sum floor is p=0.100, so a p-value cannot distinguish complete separation from a weaker effect. POLICY.md declares MD exploratory: report separation descriptively, not as a test."
+}

@@ -1,0 +1,53 @@
+{
+  "amidine_any": {
+    "test": "Fisher exact (two-sided)",
+    "odds_ratio": 0.482,
+    "p": 0.0007770829218907638,
+    "pct_pretrained": 86.49,
+    "pct_lora": 93.0
+  },
+  "cyclic_amidine": {
+    "test": "Fisher exact (two-sided)",
+    "odds_ratio": 0.52,
+    "p": 3.703212696863368e-05,
+    "pct_pretrained": 15.73,
+    "pct_lora": 26.4
+  },
+  "guanidine": {
+    "test": "Fisher exact (two-sided)",
+    "odds_ratio": 0.529,
+    "p": 6.405881167667954e-05,
+    "pct_pretrained": 15.52,
+    "pct_lora": 25.8
+  },
+  "n_stereocentres": {
+    "test": "Mann-Whitney U (two-sided)",
+    "p": 0.07070810128158536,
+    "mean_pretrained": 1.8569,
+    "mean_lora": 1.984
+  },
+  "n_unassigned": {
+    "test": "Mann-Whitney U (two-sided)",
+    "p": 1.0550937070168482e-11,
+    "mean_pretrained": 0.3347,
+    "mean_lora": 0.814
+  },
+  "fsp3": {
+    "test": "Mann-Whitney U (two-sided)",
+    "p": 0.06860353714824574,
+    "mean_pretrained": 0.3328,
+    "mean_lora": 0.3471
+  },
+  "arom_rings": {
+    "test": "Mann-Whitney U (two-sided)",
+    "p": 0.027655222519731352,
+    "mean_pretrained": 2.2762,
+    "mean_lora": 2.202
+  },
+  "spiro": {
+    "test": "Mann-Whitney U (two-sided)",
+    "p": 1.4962907502849042e-10,
+    "mean_pretrained": 0.3407,
+    "mean_lora": 0.66
+  }
+}
