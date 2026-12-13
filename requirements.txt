@@ -1,0 +1,33 @@
+# Versions as the study was run (manuscript Methods + the frozen training config).
+# AutoDock Vina 1.2.7 and GROMACS 2023 are external binaries, not pip packages.
+
+# core
+numpy==1.26.4
+pandas
+scipy
+rdkit==2026.9.2
+
+# generative model (stages 03-05)
+torch==2.15.0
+transformers==4.57.6
+peft==0.21.2
+accelerate
+
+# data acquisition (stage 00)
+chembl-webresource-client
+
+# docking and pose validation (stages 08-10)
+vina==1.2.7            # also needs the AutoDock Vina binary on PATH
+meeko
+posebusters
+
+# figures
+matplotlib
+pillow                 # make_composites.py
+
+# misc
+tqdm
+
+# MD analysis (stage 11) was run in a separate environment:
+#   mdanalysis
+#   gmx_MMPBSA
