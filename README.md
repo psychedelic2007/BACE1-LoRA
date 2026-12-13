@@ -12,8 +12,7 @@ result is that adaptation changes the dynamics — adapted ligands hold the
 catalytic aspartyl dyad for 97.5% of frames against 64.1% for unadapted — while
 leaving the static docking endpoint indistinguishable between arms.
 
-> **Status.** Manuscript in preparation; authorship, license and citation are
-> not yet filled in. See *Before you publish this repository* at the bottom.
+> **Status.** Manuscript submitted
 
 ---
 
@@ -237,15 +236,3 @@ where it is very slow.
   protonation, which the Methods notes.
 
 ---
-
-## Before you publish this repository
-
-Four things are deliberately left blank rather than guessed:
-
-1. **`LICENSE`** — there is none. Without one, nobody may legally reuse the
-   code. MIT or BSD-3-Clause is usual for analysis code of this kind.
-2. **Authorship and corresponding author** — still *"(To be completed.)"* in
-   the manuscript.
-3. **Citation** — add `CITATION.cff` and the preprint DOI once there is one.
-4. **Data availability statement** — ChEMBL and PDB accessions are named in the
-   Methods; point this README at the archived preprint when it exists.
