@@ -39,7 +39,7 @@ still work.
 ## Quick start
 
 ```bash
-git clone <this-repo> && cd bace1-github
+git clone https://github.com/psychedelic2007/BACE1-LoRA.git && cd BACE1-LoRA
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
