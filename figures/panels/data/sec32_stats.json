@@ -1,0 +1,52 @@
+{
+  "redock": {
+    "top_pose_rmsd_A": 1.149,
+    "best_rmsd_over_all_poses_A": 0.797,
+    "rank_of_best_rmsd_pose": 17,
+    "PASSED": true
+  },
+  "redock_worst_rmsd_A": 1.843,
+  "model": {
+    "intercept": {
+      "estimate": -8.1328,
+      "std_error": 0.0412,
+      "t": -197.426,
+      "p": 0.0
+    },
+    "heavy_atoms_centred": {
+      "estimate": -0.0551,
+      "std_error": 0.0099,
+      "t": -5.585,
+      "p": 4.355e-08
+    },
+    "arm_lora": {
+      "estimate": -0.0434,
+      "std_error": 0.0583,
+      "t": -0.745,
+      "p": 0.4569
+    },
+    "heavy_x_arm_interaction": {
+      "estimate": -0.0288,
+      "std_error": 0.0145,
+      "t": -1.99,
+      "p": 0.04726
+    }
+  },
+  "model_r2": 0.1914,
+  "model_n": 400,
+  "mean_heavy_atoms": 30.0,
+  "dyad": {
+    "pretrained": {
+      "median": 1.0,
+      "mean": 0.6475,
+      "pct_all_isomers": 0.59,
+      "pct_no_isomer": 0.29
+    },
+    "lora": {
+      "median": 1.0,
+      "mean": 0.6875,
+      "pct_all_isomers": 0.535,
+      "pct_no_isomer": 0.19
+    }
+  }
+}

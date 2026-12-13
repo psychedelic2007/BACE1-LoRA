@@ -1,0 +1,11 @@
+ligand,arm,simulated,n_heavy_atoms,n_contact_residues,vina,asp32,asp228,dyad_both,pdbqt,model,same_as_simulated,source
+lora_0040,lora,True,31,16,-9.582,3.384,3.249,True,BACE1_LORA_0040__s1.pdbqt,1,False,bace1_docking/lora_0040_dock.pdb
+lora_0117,lora,True,39,15,-9.849,3.121,3.477,True,BACE1_LORA_0117__s1.pdbqt,1,False,bace1_docking/lora_0117_dock.pdb
+lora_0342,lora,True,33,17,-9.625,3.357,3.151,True,BACE1_LORA_0342__s1.pdbqt,1,False,bace1_docking/lora_0342_dock.pdb
+pre_0080,pretrained,True,38,13,-9.767,4.185,3.974,False,BACE1_PRETRAINED_0080__s1.pdbqt,1,True,bace1_docking/pre_0080_dock.pdb
+pre_0385,pretrained,True,33,15,-9.447,5.077,3.486,False,BACE1_PRETRAINED_0385.pdbqt,1,True,bace1_docking/pre_0385_dock.pdb
+pre_0452,pretrained,True,33,15,-9.392,3.285,3.075,True,BACE1_PRETRAINED_0452.pdbqt,1,True,bace1_docking/pre_0452_dock.pdb
+atabecestat,reference,True,26,14,-8.278,3.347,3.396,True,atabecestat.pdbqt,1,True,bace1_docking/atabecestat_dock.pdb
+lanabecestat,reference,True,31,15,-8.745,3.771,3.885,True,lanabecestat.pdbqt,1,True,bace1_docking/lanabecestat_dock.pdb
+verubecestat,reference,False,28,13,-7.928,4.222,3.287,False,verubecestat.pdbqt,1,True,bace1_docking/verubecestat_dock.pdb
+elenbecestat,reference,False,30,20,-8.523,3.324,3.425,True,elenbecestat.pdbqt,1,True,bace1_docking/elenbecestat_dock.pdb

@@ -1,0 +1,97 @@
+{
+  "axes": [
+    "spiro",
+    "rings",
+    "arom_rings",
+    "heavy_atoms",
+    "tpsa",
+    "logp",
+    "fsp3",
+    "n_stereocentres",
+    "n_unassigned"
+  ],
+  "nice_axes": {
+    "spiro": "spiro atoms",
+    "rings": "rings",
+    "arom_rings": "aromatic rings",
+    "heavy_atoms": "heavy atoms",
+    "tpsa": "TPSA",
+    "logp": "cLogP",
+    "fsp3": "fsp\u00b3",
+    "n_stereocentres": "stereocentres",
+    "n_unassigned": "unassigned"
+  },
+  "evr": [
+    0.3056993286933833,
+    0.2848952018976988,
+    0.20429686567755892,
+    0.08622618007947536
+  ],
+  "loadings": {
+    "spiro": [
+      -0.5161701440814568,
+      0.10224925870086954
+    ],
+    "rings": [
+      -0.38341054465075197,
+      -0.11083235792008057
+    ],
+    "arom_rings": [
+      0.19519781073180284,
+      -0.31887989574562225
+    ],
+    "heavy_atoms": [
+      0.16259962618937324,
+      0.33469627100613386
+    ],
+    "tpsa": [
+      0.37510970982493336,
+      0.3827751290262741
+    ],
+    "logp": [
+      -0.2590109217081956,
+      -0.33172849654684683
+    ],
+    "fsp3": [
+      -0.29095777539338596,
+      0.45740528644508494
+    ],
+    "n_stereocentres": [
+      -0.02873058424187193,
+      0.5294995484702127
+    ],
+    "n_unassigned": [
+      -0.47827616222879826,
+      0.13192927300817578
+    ]
+  },
+  "groups": {
+    "unadapted": {
+      "n": 4473,
+      "spread": 2.5367698852932197,
+      "to_corpus": 1.1091144289685233,
+      "scaffolds_per_molecule": 0.5488486474401968,
+      "unique_scaffolds": 818.3333333333334,
+      "internal_diversity": 0.17324901696559283,
+      "nn_to_corpus_median": 0.6493506493506493
+    },
+    "adapted": {
+      "n": 3803,
+      "spread": 2.5750032936014993,
+      "to_corpus": 0.32364845996496727,
+      "scaffolds_per_molecule": 0.4501709176965553,
+      "unique_scaffolds": 570.6666666666666,
+      "internal_diversity": 0.22298304359641602,
+      "nn_to_corpus_median": 0.7878787878787878
+    },
+    "corpus": {
+      "n": 2421,
+      "spread": 2.7397329532719867,
+      "to_corpus": 0.0,
+      "internal_diversity": 0.19376987489667766,
+      "nn_to_corpus_median": NaN
+    }
+  },
+  "narrowing_pct": -1.5071689604144067,
+  "approach_pct": 70.81920029965164
+}

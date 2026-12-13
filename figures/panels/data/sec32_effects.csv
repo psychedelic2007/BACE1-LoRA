@@ -1,0 +1,6 @@
+metric,label,median_pretrained,median_lora,diff,ci_lo,ci_hi,cliffs_delta,smd,mw_p,ks_p,n_pretrained,n_lora
+le_median,Ligand efficiency,0.2737,0.2768,0.0032,-0.0038,0.0108,0.0711,0.1169,0.2189,0.4663,200,200
+heavy_atoms,Heavy atoms,30.0,30.0,0.0,-2.0,0.0,-0.0685,-0.1202,0.2349,0.6284,200,200
+dyad_both_frac,"Isomers engaging
+both aspartates",1.0,1.0,0.0,-0.25,0.0,0.0107,0.0954,0.8368,0.2205,200,200
+vina_median,Vina score (kcal mol$^{-1}$),-8.1945,-8.1743,0.0202,-0.1285,0.136,0.0096,-0.015,0.8681,0.7934,200,200
